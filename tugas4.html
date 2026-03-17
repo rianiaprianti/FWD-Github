@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Pertemuan 4 - Manajemen Transportasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .info {
+            background: #e7f3ff;
+            padding: 10px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sistem Manajemen Transportasi (OOP)</h1>
+        <div class="info">
+            <p>Buka <b>Console (F12)</b> untuk melihat log sistem manajemen pelanggan secara detail.</p>
+        </div>
+        <div id="output">
+            <h3>Daftar Pelanggan:</h3>
+            <ul id="list-pelanggan"></ul>
+        </div>
+    </div>
+
+    <script>
+        // --- IMPLEMENTASI KONSEP OOP ---
+
+        // 1. Class Pelanggan sesuai instruksi tugas
+        class Pelanggan {
+            constructor(nama, nomorTelepon) {
+                this.nama = nama;
+                this.nomorTelepon = nomorTelepon;
+                this.kendaraanDisewa = []; // Properti untuk menyimpan daftar kendaraan
+            }
+
+            // 2. Metode untuk mencatat transaksi penyewaan
+            sewaKendaraan(namaKendaraan) {
+                this.kendaraanDisewa.push(namaKendaraan);
+                console.log(`[LOG] ${this.nama} berhasil menyewa: ${namaKendaraan}`);
+            }
+
+            // Metode pembantu untuk mendapatkan ringkasan data
+            getSummary() {
+                const kendaraan = this.kendaraanDisewa.length > 0 
+                    ? this.kendaraanDisewa.join(", ") 
+                    : "Belum menyewa";
+                return `<strong>${this.nama}</strong> (${this.nomorTelepon}) - Menyewa: <i>${kendaraan}</i>`;
+            }
+        }
+
+        // 3. Sistem Utama untuk menampilkan daftar pelanggan
+        class ManajemenTransportasi {
+            constructor() {
+                this.daftarPelanggan = [];
+            }
+
+            tambahDataPelanggan(pelanggan) {
+                this.daftarPelanggan.push(pelanggan);
+            }
+
+            tampilkanKeLayar() {
+                const listUI = document.getElementById("list-pelanggan");
+                listUI.innerHTML = ""; // Bersihkan list sebelum render ulang
+
+                console.log("\n--- DAFTAR PENYEWA AKTIF ---");
+                
+                this.daftarPelanggan.forEach((p) => {
+                    // Tampilkan ke Console
+                    console.log(`${p.nama} | ${p.nomorTelepon} | Sewa: ${p.kendaraanDisewa.join(", ")}`);
+                    
+                    // Tampilkan ke halaman HTML
+                    const li = document.createElement("li");
+                    li.innerHTML = p.getSummary();
+                    listUI.appendChild(li);
+                });
+            }
+        }
+
+        // --- PENGGUNAAN SISTEM ---
+
+        // Inisialisasi Sistem
+        const sistem = new ManajemenTransportasi();
+
+        // Membuat Objek Pelanggan Baru (Instansiasi)
+        const pelanggan1 = new Pelanggan("Andi Wijaya", "08123456789");
+        const pelanggan2 = new Pelanggan("Siti Aminah", "08987654321");
+        const pelanggan3 = new Pelanggan("Budi Santoso", "08551122334");
+
+        // Proses Penyewaan
+        pelanggan1.sewaKendaraan("Mobil Toyota Avanza");
+        pelanggan1.sewaKendaraan("Motor Honda Vario");
+        pelanggan2.sewaKendaraan("Bus Pariwisata");
+        pelanggan3.sewaKendaraan("Mobil Honda Civic");
+
+        // Masukkan pelanggan ke dalam daftar manajemen
+        sistem.tambahDataPelanggan(pelanggan1);
+        sistem.tambahDataPelanggan(pelanggan2);
+        sistem.tambahDataPelanggan(pelanggan3);
+
+        // Jalankan fungsi untuk menampilkan hasil
+        sistem.tampilkanKeLayar();
+
+    </script>
+</body>
+</html>
